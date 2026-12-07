@@ -1,0 +1,45 @@
+{% extends 'base.html' %}{% block content %}
+<section class="student-hero">
+  <div>
+    <span class="eyebrow light">KANTIN KAMPUS, DALAM GENGGAMAN</span>
+    <h1>Pilih warung favoritmu<br><em>hari ini!</em></h1>
+    <p>Pilih warung terlebih dahulu untuk melihat daftar menu dan mulai memesan.</p>
+    <a class="btn white" href="#warung">Pilih warung</a>
+  </div>
+</section>
+
+<div class="section-head" id="warung">
+  <div>
+    <span class="eyebrow">DAFTAR WARUNG KANTIN</span>
+    <h2>Pilih Warung</h2>
+    <p class="muted">Klik warung untuk melihat menu dan melakukan pemesanan.</p>
+  </div>
+  <form class="search" method="get">
+    <input name="q" value="{{ keyword }}" placeholder="Cari nama warung...">
+    <button class="btn primary">Cari</button>
+  </form>
+</div>
+
+<section class="menu-grid student-menu">
+  {% for w in warungs %}
+  <article class="menu-card warung-card">
+    {% if w.foto_warung %}
+    <img class="food-thumb photo-thumb" src="{{ url_for('static', filename=w.foto_warung) }}" alt="Foto {{ w.nama_warung }}">
+    {% endif %}
+    <div class="menu-info">
+      <div class="warung-card-top">
+        <span class="tiny-label">Penjual: {{ w.nama_penjual }}</span>
+        <span class="warung-badge">{{ w.jumlah_menu }} menu</span>
+      </div>
+      <h3>{{ w.nama_warung }}</h3>
+      <p class="muted">{{ w.deskripsi or 'Menyediakan berbagai pilihan makanan dan minuman.' }}</p>
+      <div class="card-actions">
+        <a class="btn primary" href="{{ url_for('warung_menu', id_warung=w.id_warung) }}">Lihat Menu & Pesan →</a>
+      </div>
+    </div>
+  </article>
+  {% else %}
+  <p class="empty">Warung tidak ditemukan.</p>
+  {% endfor %}
+</section>
+{% endblock %}

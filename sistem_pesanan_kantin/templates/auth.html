@@ -1,0 +1,25 @@
+{% extends 'base.html' %}{% block content %}
+<section class="auth-wrap">
+  <div class="auth-art">
+    <span class="eyebrow">SISTEM PENGELOLAAN PESANAN KANTIN</span>
+    <h1>Pesan lebih mudah.<br><em>Kantin lebih teratur.</em></h1>
+    <p>Pesanan tercatat berdasarkan urutan masuk dan statusnya dapat dipantau.</p>
+  </div>
+  <div class="auth-card">
+    <div class="tabs">
+      <a class="{% if role=='mahasiswa' and not register %}active{% endif %}" href="{{ url_for('login_mahasiswa') }}">Mahasiswa</a>
+      <a class="{% if role=='penjual' %}active{% endif %}" href="{{ url_for('login_penjual') }}">Penjual</a>
+    </div>
+    <h2>{{ title }}</h2>
+    <p class="muted">{{ 'Buat akun untuk mulai memesan makanan.' if role=='mahasiswa' and register else ('Daftarkan akun kantin Anda untuk mulai mengelola pesanan.' if role=='penjual' and register else 'Masukkan data akun untuk melanjutkan.') }}</p>
+    <form method="post" class="form-stack">
+      {% if register %}<label>Nama lengkap / nama kantin<input name="{{ 'nama_mahasiswa' if role=='mahasiswa' else 'nama_penjual' }}" required placeholder="{{ 'Nama mahasiswa' if role=='mahasiswa' else 'Nama penjual atau kantin' }}"></label>{% endif %}
+      <label>{{ 'ID Mahasiswa' if role=='mahasiswa' else 'ID Penjual' }}<input name="{{ 'id_mahasiswa' if role=='mahasiswa' else 'id_penjual' }}" required placeholder="{{ 'Contoh: M001' if role=='mahasiswa' else 'Buat ID, contoh: P003' }}"></label>
+      <label>Password<input type="password" name="password" required minlength="{{ 6 if register else 1 }}" placeholder="Masukkan password"></label>
+      <button class="btn primary full">{{ 'Daftar' if register else 'Masuk' }}</button>
+    </form>
+    {% if role=='mahasiswa' or role=='penjual' %}<p class="small center">{% if register %}Sudah punya akun? <a href="{{ url_for('login_mahasiswa' if role=='mahasiswa' else 'login_penjual') }}">Masuk di sini</a>{% elif role=='mahasiswa' %}Belum punya akun? <a href="{{ url_for('daftar_mahasiswa') }}">Daftar di sini</a>{% else %}Belum punya akun penjual? <a href="{{ url_for('daftar_penjual') }}">Daftar sebagai penjual</a>{% endif %}</p>{% endif %}
+    <p class="small center">Demo: mahasiswa M001 / mahasiswa123 · penjual P001 / password123</p>
+  </div>
+</section>
+{% endblock %}

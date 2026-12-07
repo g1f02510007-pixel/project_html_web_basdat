@@ -1,0 +1,50 @@
+{% extends 'base.html' %}{% block content %}
+<a class="back" href="{{ url_for('beranda') }}">← Kembali ke daftar warung</a>
+
+<section class="student-hero">
+  <div>
+    <span class="eyebrow light">WARUNG PILIHANMU · {{ warung.nama_penjual|upper }}</span>
+    <h1>{{ warung.nama_warung }}</h1>
+    <p>{{ warung.deskripsi or 'Pilih menu favoritmu dari warung ini dan tambahkan ke keranjang.' }}</p>
+  </div>
+</section>
+
+<div class="section-head" id="menu">
+  <div>
+    <span class="eyebrow">PILIHAN MENU</span>
+    <h2>Menu {{ warung.nama_warung }}</h2>
+    <p class="muted">Menu dan stok yang tersedia di warung ini.</p>
+  </div>
+  <form class="search" method="get">
+    <input name="q" value="{{ keyword }}" placeholder="Cari makanan di warung ini...">
+    <button class="btn primary">Cari</button>
+  </form>
+</div>
+
+<section class="menu-grid student-menu">
+  {% for m in menus %}
+  <article class="menu-card">
+    {% if m.foto_url %}
+    <img class="food-thumb photo-thumb" src="{{ url_for('static',filename=m.foto_url) }}" alt="Foto {{ m.nama_menu }}">
+    {% else %}
+    <div class="food-thumb">🍛</div>
+    {% endif %}
+    <div class="menu-info">
+      <span class="tiny-label">{{ m.nama_warung }}</span>
+      <h3>{{ m.nama_menu }}</h3>
+      <b>{{ m.harga|rupiah }}</b>
+      <p class="muted">Stok: {{ m.stok }}</p>
+      <div class="card-actions">
+        <a class="btn secondary" href="{{ url_for('detail_menu',id_menu=m.id_menu) }}">Detail</a>
+        <form method="post" action="{{ url_for('tambah_keranjang',id_menu=m.id_menu) }}">
+          <input type="hidden" name="jumlah" value="1">
+          <button class="btn primary">+ Keranjang</button>
+        </form>
+      </div>
+    </div>
+  </article>
+  {% else %}
+  <p class="empty">Menu tidak ditemukan atau stok di warung ini sedang kosong.</p>
+  {% endfor %}
+</section>
+{% endblock %}

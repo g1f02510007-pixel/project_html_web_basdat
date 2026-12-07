@@ -1,0 +1,68 @@
+{% extends 'base.html' %}{% block content %}
+<div class="page-heading">
+  <div>
+    <span class="eyebrow">AKUN & TAMPILAN WARUNG</span>
+    <h1>Profil Penjual & Warung</h1>
+    <p class="muted">Atur profil akun penjual serta foto dan informasi tampilan warung untuk dilihat pembeli.</p>
+  </div>
+  <a class="btn secondary" href="{{ url_for('dashboard_penjual') }}">← Kembali ke Dashboard</a>
+</div>
+
+<div class="two-col">
+  <section class="panel">
+    <span class="eyebrow">PRATINJAU TAMPILAN WARUNG</span>
+    <h2>{{ warung.nama_warung }}</h2>
+    <p class="muted">Tampilan kartu warung di halaman beranda pembeli:</p>
+
+    <article class="menu-card preview-warung-card">
+      {% if warung.foto_warung %}
+      <img class="food-thumb photo-thumb warung-banner" src="{{ url_for('static', filename=warung.foto_warung) }}" alt="Foto {{ warung.nama_warung }}">
+      {% else %}
+      <div class="food-thumb warung-banner-empty">
+        <span class="warung-initials">{{ warung.nama_warung[:2]|upper }}</span>
+        <small>Belum ada foto warung</small>
+      </div>
+      {% endif %}
+      <div class="menu-info">
+        <span class="tiny-label">Penjual: {{ seller.nama_penjual }} · ID {{ seller.id_penjual }}</span>
+        <h3>{{ warung.nama_warung }}</h3>
+        <p class="muted">{{ warung.deskripsi or 'Menyediakan berbagai pilihan makanan dan minuman.' }}</p>
+        <p class="small muted">{{ menu_count }} menu terdaftar</p>
+      </div>
+    </article>
+
+    {% if warung.foto_warung %}
+    <form method="post" class="inline-form" style="margin-top:14px;" onsubmit="return confirm('Hapus foto tampilan warung ini?')">
+      <input type="hidden" name="action" value="remove_photo">
+      <button class="btn danger small-btn">Hapus Foto Warung</button>
+    </form>
+    {% endif %}
+  </section>
+
+  <section class="panel">
+    <span class="eyebrow">EDIT PROFIL & FOTO</span>
+    <h2>Pengaturan Warung</h2>
+    <p class="muted">Perubahan nama warung, deskripsi, maupun foto akan langsung tampil di halaman beranda mahasiswa.</p>
+    <form method="post" enctype="multipart/form-data" class="form-stack">
+      <input type="hidden" name="action" value="update">
+      <label>ID Penjual
+        <input value="{{ seller.id_penjual }}" disabled>
+      </label>
+      <label>Nama Penjual
+        <input name="nama_penjual" value="{{ seller.nama_penjual }}" required placeholder="Nama pemilik / penjual">
+      </label>
+      <label>Nama Warung
+        <input name="nama_warung" value="{{ warung.nama_warung }}" required placeholder="Contoh: Warung Bu Siti">
+      </label>
+      <label>Deskripsi Warung
+        <textarea name="deskripsi" rows="3" placeholder="Jelaskan menu andalan atau keterangan singkat warung...">{{ warung.deskripsi or '' }}</textarea>
+      </label>
+      <label>Foto Tampilan Warung
+        <input type="file" name="foto_warung" id="foto_warung_input" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp">
+        <small class="muted" style="font-weight:400;">Format JPG, PNG, atau WEBP (maks. 5MB). Foto akan tampil di beranda pembeli.</small>
+      </label>
+      <button class="btn primary full">Simpan Profil & Tampilan Warung</button>
+    </form>
+  </section>
+</div>
+{% endblock %}
